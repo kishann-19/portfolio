@@ -1,4 +1,7 @@
 // Edit this file to add or change work. Images live in assets/work/.
+// Paste your Web3Forms access key between the quotes to get contact messages by email.
+// The key is made to be public. While it is empty, the form opens the visitor's own email app.
+const FORM_KEY = '';
 const REPO = 'https://github.com/kishann-19/';
 const WORK = {
   sites: [

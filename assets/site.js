@@ -54,9 +54,25 @@ flow.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1
 $('#prev').addEventListener('click', () => go(Math.round(goal) - 1)); $('#next').addEventListener('click', () => go(Math.round(goal) + 1));
 place();
 
-$('#brief').addEventListener('submit', e => {
+/* Contact form: sent through Web3Forms when FORM_KEY is set, otherwise by the visitor's email app */
+const brief = $('#brief'), send = $('#b-send'), say = $('#briefMsg');
+const mail = f => 'mailto:kishan0071957@gmail.com?subject=' + encodeURIComponent(f.get('type') + ' for ' + f.get('name')) + '&body=' + encodeURIComponent(f.get('msg') + '\n\n' + f.get('name') + '\n' + f.get('email'));
+if (FORM_KEY) { $('#briefHow').textContent = 'Fill this in and it comes straight to my inbox. I will reply to the email address you give. Messages are delivered by Web3Forms.'; send.textContent = 'Send message'; }
+brief.addEventListener('submit', async e => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  location.href = 'mailto:kishan0071957@gmail.com?subject=' + encodeURIComponent(f.get('type') + ' for ' + f.get('name')) + '&body=' + encodeURIComponent(f.get('msg') + '\n\n' + f.get('name'));
+  const f = new FormData(brief);
+  if (!FORM_KEY) { location.href = mail(f); return; }
+  if (send.disabled) return;
+  send.disabled = true; send.textContent = 'Sending'; say.textContent = '';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({ access_key: FORM_KEY, subject: 'Portfolio: ' + f.get('type') + ' for ' + f.get('name'), from_name: 'Portfolio contact form', name: f.get('name'), email: f.get('email'), need: f.get('type'), message: f.get('msg'), botcheck: f.has('botcheck') }) });
+    if (!r.ok || !(await r.json()).success) throw Error(r.status);
+    brief.reset(); say.textContent = 'Thank you, your message has been sent.';
+  } catch {
+    say.textContent = 'That did not go through. Your message is still here, so try again or '; // nothing typed is lost
+    const a = document.createElement('a'); a.href = mail(f); a.textContent = 'send it from your email app'; say.append(a, '.');
+  }
+  send.disabled = false; send.textContent = 'Send message';
 });
 }

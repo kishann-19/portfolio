@@ -2,7 +2,9 @@
 {
 const box = document.getElementById('scene'), hero = document.getElementById('hero'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const start = async () => {
-  const T = await import('./vendor/three.module.min.js'), gl = new T.WebGLRenderer({ antialias: true, alpha: true });
+  const T = await import('./vendor/three.module.min.js'), gl = new T.WebGLRenderer({ antialias: true, alpha: true, failIfMajorPerformanceCaveat: true });
+  const g = gl.getContext(), info = g.getExtension('WEBGL_debug_renderer_info'), chip = String(g.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : g.RENDERER));
+  if (/swiftshader|llvmpipe|software|basic render/i.test(chip)) { gl.dispose(); gl.forceContextLoss(); throw Error('no graphics acceleration'); }
   gl.setPixelRatio(Math.min(2, devicePixelRatio || 1));
   const image = async u => { const t = await new T.TextureLoader().loadAsync(u); t.colorSpace = T.SRGBColorSpace; t.anisotropy = gl.capabilities.getMaxAnisotropy(); return t; };
   const [wide, tall] = await Promise.all([image('assets/work/store.jpg'), image('assets/work/store-phone.jpg')]);
@@ -39,11 +41,14 @@ const start = async () => {
   const small = shade(1.5, .8); small.position.set(1.98, -.085, 1.2);
   const world = new T.Group(); world.add(laptop, phone, small); scene.add(world);
 
-  const want = { x: 0, y: 0 }, now = { x: 0, y: 0, s: 0, lid: calm.matches ? 1 : 0 }; let spin = 0, vel = 0, held = null, visible = true, frame = 0, prev = 0;
+  const want = { x: 0, y: 0 }, now = { x: 0, y: 0, s: 0, lid: calm.matches ? 1 : 0 }; let slow = 0, spin = 0, vel = 0, held = null, visible = true, frame = 0, prev = 0;
   const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; gl.setSize(w, h, false); cam.aspect = w / h; const d = Math.max(8.6, 9.3 / cam.aspect); cam.position.set(0, d * .27, d); cam.lookAt(.2, .84, 0); cam.updateProjectionMatrix(); wake(); };
   const progress = () => Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
   function tick(t) {
-    frame = 0; const dt = Math.min(.12, (t - prev) / 1000 || .016), k = 1 - Math.exp(-dt * 6); prev = t;
+    // Drop back to the flat picture if this device cannot keep up.
+    frame = 0; slow = t - prev > 90 && t - prev < 1000 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 12) { visible = false; box.classList.remove('live'); el.remove(); gl.dispose(); return; }
+    const dt = Math.min(.12, (t - prev) / 1000 || .016), k = 1 - Math.exp(-dt * 6); prev = t;
     const s = calm.matches ? 0 : progress(); now.x += (want.x - now.x) * k; now.y += (want.y - now.y) * k; now.s += (s - now.s) * k; now.lid += (1 - now.lid) * (1 - Math.exp(-dt * 2.6));
     if (!held) { spin += vel * dt; vel *= Math.exp(-dt * 3); spin *= Math.exp(-dt * .9); }
     world.rotation.y = -.36 + now.x * .28 + spin + now.s * .8; world.rotation.x = now.y * .1 + now.s * .22; world.position.y = now.s * .5;
