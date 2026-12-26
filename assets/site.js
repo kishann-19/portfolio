@@ -35,7 +35,7 @@ for (const t of tilts) {
 
 /* Website carousel */
 const flow = $('#flow'), sites = WORK.sites, last = sites.length - 1; let at = 1, goal = 1, spin, shown = -1;
-flow.innerHTML = sites.map((w, i) => w.url ? `<a href="${w.url}" data-i="${i}" draggable="false">${shot(w, w.name + ' home page')}<i></i></a>` : `<div data-i="${i}">${shot(w, w.name + ' home page')}<i></i></div>`).join('');
+flow.innerHTML = sites.map((w, i) => w.url ? `<a href="${w.url}" data-i="${i}" draggable="false">${shot(w, w.name + ' home page', true)}<i></i></a>` : `<div data-i="${i}">${shot(w, w.name + ' home page', true)}<i></i></div>`).join('');
 const faces = [...flow.children];
 function place() {
   faces.forEach((c, i) => { const d = i - at, a = Math.abs(d), t = clamp(d, -1, 1); c.style.transform = `translateX(${t * 52 + (d - t) * 26}%) translateZ(${-Math.min(a, 3) * 190}px) rotateY(${-t * 42}deg)`; c.style.zIndex = 100 - Math.round(a * 10); c.lastChild.style.opacity = clamp(a * .42, 0, .72); });
