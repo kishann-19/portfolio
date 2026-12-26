@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print Kadai</title>
+<meta name="description" content="Sample online store for posters, polaroid prints, 3D printing and accessories. Turn photos into polaroids and price a 3D print from an STL file.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dela+Gothic+One&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<p class="strip">Sample store by Kishan GV. <a href="../index.html#store">Back to portfolio</a></p>
+<nav class="nav"><div class="wrap"><a class="brand" href="#top">Print Kadai</a><a class="hide" href="#shop">Shop</a><a class="hide" href="#polaroids">Polaroids</a><a class="hide" href="#print3d">3D printing</a><button id="cartBtn">Bag</button></div></nav>
+<main id="top">
+<section class="hero"><div class="wrap"><div><h1>Fill a wall. Print a thing.</h1><p>Posters, polaroids from your own photos, 3D prints and small accessories, made to order.</p><p class="acts"><a class="btn big" href="#shop">Shop everything</a><a class="btn big alt" href="#polaroids">Print my photos</a></p></div><div id="wall" aria-hidden="true"></div></div></section>
+<nav class="cats" aria-label="Departments"><a href="#shop" data-goto="Posters">Posters</a><a href="#polaroids">Polaroids</a><a href="#print3d">3D printing</a><a href="#shop" data-goto="Accessories">Accessories</a></nav>
+
+<section class="shop wrap" id="shop"><h2>The shop</h2>
+<div class="tools"><div id="filters" role="group" aria-label="Filter by type"></div><input id="search" type="search" placeholder="Search" aria-label="Search products"><select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></div>
+<p id="count" role="status"></p><div id="grid"></div></section>
+
+<section class="polas" id="polaroids"><div class="wrap">
+  <div class="ctl"><h2>Your photos, as polaroids</h2><p>Add your pictures, write on the frames and see the set before you order.</p>
+    <fieldset><legend>Set</legend><div class="opts" id="setOpts"></div></fieldset>
+    <fieldset><legend>Frame</legend><div class="opts" id="frameOpts"></div></fieldset>
+    <label class="btn big drop" for="photos">Add photos</label><input id="photos" type="file" accept="image/*" multiple>
+    <p id="photoMsg" role="status"></p>
+    <div class="buy"><b id="polaPrice"></b><button class="btn big alt" id="polaAdd" disabled>Add set to bag</button></div>
+    <p class="fine">Sample store: your photos stay on this device and are not uploaded.</p></div>
+  <div id="polaGrid"></div></div></section>
+
+<section class="quote" id="print3d"><div class="wrap">
+  <div class="stage"><canvas id="view" tabindex="0" role="img" aria-label="Preview of the 3D model. Drag or use the arrow keys to turn it."></canvas><p id="dims"></p></div>
+  <div class="ctl"><h2>Price a 3D print</h2><p>Drop in an STL file for an instant estimate. A sample vase is loaded so you can try it.</p>
+    <label class="btn big drop" for="stl">Choose STL file</label><input id="stl" type="file" accept=".stl"><p id="stlMsg" role="status"></p>
+    <fieldset><legend>Material</legend><div class="opts" id="matOpts"></div></fieldset>
+    <fieldset><legend>Colour</legend><div class="opts" id="colOpts"></div></fieldset>
+    <div class="two"><label for="scale">Size <output id="scaleOut"></output><input id="scale" type="range" min="50" max="200" step="5" value="100"></label><label for="infill">Infill <output id="infillOut"></output><input id="infill" type="range" min="10" max="100" step="5" value="20"></label></div>
+    <div class="buy"><b id="q3price"></b><button class="btn big" id="q3add">Add print to bag</button></div><p id="q3note" class="fine" role="status"></p></div></div></section>
+
+<section class="wrap how"><h2>How custom orders work</h2><div><div><h3>Check</h3><p>Every photo and model is looked at before printing. If something will not print well, you hear about it first.</p></div><div><h3>Make</h3><p>Prints are made to order, so sizes, frames and colours are exactly what you picked.</p></div><div><h3>Pack</h3><p>Posters go in a stiff tube, polaroids in a flat sleeve and 3D prints in a padded box.</p></div></div></section>
+</main>
+<footer><div class="wrap"><b>Print Kadai</b><span>A sample store. Products, prices and offers are made up.</span><a href="../index.html#contact">Want a store like this?</a></div></footer>
+<script src="art.js"></script><script src="products.js"></script><script src="store.js"></script><script src="studio.js"></script>
+</body></html>

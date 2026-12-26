@@ -1,11 +1,6 @@
 // Edit this file to add or change work. Images live in assets/work/.
 const REPO = 'https://github.com/kishann-19/';
 const WORK = {
-  stores: [
-    { name: 'Nilavu Looms', kind: 'Handloom sarees', img: 'nilavu', url: 'stores/nilavu-looms/index.html', bg: '#0d4f52', fg: '#fff', text: 'A calm, colour-led shop for a clothing brand. Pick a dye and the saree redraws in that colour.', points: ['Colour swatches that change the picture', 'Stitching add-on that updates the price', 'Offer code to try: LOOM10'] },
-    { name: 'Murukku & Co.', kind: 'Snacks and sweets', img: 'murukku', url: 'stores/murukku-co/index.html', bg: '#ffd43a', fg: '#3a1320', text: 'A loud, friendly shop for a food brand, built around filling a box of four jars.', points: ['Build-a-box tool with its own discount', 'Three jar sizes for each snack', 'Offer code to try: CRUNCH'] },
-    { name: 'Thaalam Audio', kind: 'Speakers and hi-fi', img: 'thaalam', url: 'stores/thaalam-audio/index.html', bg: '#e5341a', fg: '#fff', text: 'A sharp product shop for electronics, where buyers want the numbers before they decide.', points: ['Compare up to three products', 'Finish picker and extended cover', 'Offer code to try: LOUD5'] }
-  ],
   sites: [
     { name: 'Construct X', kind: 'Concept, heavy engineering', img: 'cx', url: 'demos/construct-x/index.html', repo: 'cx-construction' },
     { name: 'Maison Studio', kind: 'Concept, interior design', img: 'maison', url: 'demos/maison-studio/index.html', repo: 'maison-interior' },

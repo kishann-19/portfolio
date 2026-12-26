@@ -1,7 +1,0 @@
-:root{--bg:#fff;--panel:#fff;--ink:#0b3437;--navbg:#0d4f52;--navink:#fff;--accent:#c4155c;--onaccent:#fff;--line:#a9c4c2;--artbg:#d5e6e3;--r:4px;--rc:4px;--display:Marcellus,Georgia,serif;--dw:400;--text:Mukta,system-ui,sans-serif}
-.hero{background:#0d4f52;color:#fff;padding-top:clamp(28px,4vw,56px);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr auto;gap:24px 40px;align-items:end;padding-bottom:36px}
-.hero h1{font-size:clamp(36px,5vw,60px)}.hero p{font-size:18px;max-width:36ch}
-#drapes svg{width:100%;height:clamp(240px,46vh,460px)}
-.care{background:#f3c6d6;padding-block:clamp(40px,6vw,72px)}.care .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}.care p{margin-top:8px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;justify-items:start}.care .wrap{grid-template-columns:1fr}}

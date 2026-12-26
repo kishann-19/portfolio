@@ -1,5 +1,4 @@
-// Small storefront engine shared by the sample stores.
-// Each store sets window.STORE (products, delivery rules, coupon) before loading this file.
+// Catalogue, bag and checkout. Reads window.STORE from products.js.
 {
 const S = window.STORE, $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -10,7 +9,7 @@ const KEY = 'cart:' + S.key;
 let cart = [], coupon = false, view = { cat: 'All', sort: 'featured', q: '' }, step = 'cart', order = null;
 try {
   const saved = JSON.parse(localStorage.getItem(KEY)) || {};
-  cart = (saved.cart || []).filter(l => byId(l.id) && l.qty > 0);
+  cart = (saved.cart || []).filter(l => byId(l.id) && l.qty > 0 && (!byId(l.id).valid || byId(l.id).valid(l)));
   coupon = !!saved.coupon;
 } catch { cart = []; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ cart, coupon })); } catch {} };
@@ -19,7 +18,7 @@ const val = v => Array.isArray(v) ? { n: v[0], add: v[1] || 0 } : { n: v, add: 0
 const first = p => (p.options || []).map(() => 0);
 const unit = l => { const p = byId(l.id); return p.priceOf ? p.priceOf(l) : p.price + (p.options || []).reduce((t, o, i) => t + val(o.values[l.sel[i]] ?? o.values[0]).add, 0); };
 const note = l => { const p = byId(l.id); return p.noteOf ? p.noteOf(l) : (p.options || []).map((o, i) => val(o.values[l.sel[i]] ?? o.values[0]).n).join(', '); };
-const same = (a, b) => a.id === b.id && JSON.stringify([a.sel, a.box]) === JSON.stringify([b.sel, b.box]);
+const same = (a, b) => a.id === b.id && JSON.stringify([a.sel, a.data]) === JSON.stringify([b.sel, b.data]);
 const totals = () => {
   const sub = cart.reduce((t, l) => t + unit(l) * l.qty, 0);
   const off = coupon ? Math.round(sub * S.coupon.pct / 100) : 0;
@@ -54,13 +53,14 @@ function grid() {
       <button class="art" data-open="${p.id}" aria-label="View ${esc(p.name)}">${p.art(first(p))}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</button>
       <div class="info"><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p>
       <div class="row"><strong>${inr(p.price)}</strong><button class="btn" data-open="${p.id}">Choose</button></div>
-      ${S.cardExtra ? S.cardExtra(p) : ''}</div>
+      </div>
     </article>`).join('') || '<p class="empty">Nothing matches that. Try another word or show all products.</p>';
   $('#count').textContent = list.length + (list.length === 1 ? ' product' : ' products');
   document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === view.cat));
 }
 $('#filters').innerHTML = ['All', ...new Set(S.products.filter(p => !p.hidden).map(p => p.cat))].map(c => `<button data-cat="${esc(c)}">${esc(c)}</button>`).join('');
 $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { view.cat = b.dataset.cat; grid(); } });
+document.addEventListener('click', e => { const a = e.target.closest('[data-goto]'); if (a) { view.cat = a.dataset.goto; view.q = ''; $('#search').value = ''; grid(); } });
 $('#sort').addEventListener('change', e => { view.sort = e.target.value; grid(); });
 $('#search').addEventListener('input', e => { view.q = e.target.value; grid(); });
 
@@ -108,7 +108,7 @@ function drawCart() {
   }
   const left = S.freeOver - (t.sub - t.off);
   cd.innerHTML = head('Your bag') + `<div class="body"><p class="ship">${left > 0 ? `${inr(left)} more for free delivery` : 'You have free delivery'}<span><i style="width:${Math.min(100, (1 - left / S.freeOver) * 100)}%"></i></span></p>
-    <ul class="lines">${cart.map((l, i) => `<li><div class="thumb">${byId(l.id).art(l.sel || [])}</div><div><b>${esc(byId(l.id).name)}</b><small>${esc(note(l))}</small><span class="qty"><button data-l="${i}" data-d="-1" aria-label="One fewer">−</button><output>${l.qty}</output><button data-l="${i}" data-d="1" aria-label="One more">+</button></span></div><strong>${inr(unit(l) * l.qty)}</strong></li>`).join('')}</ul>
+    <ul class="lines">${cart.map((l, i) => `<li><div class="thumb">${byId(l.id).art(l.sel || [], l.data)}</div><div><b>${esc(byId(l.id).name)}</b><small>${esc(note(l))}</small><span class="qty"><button data-l="${i}" data-d="-1" aria-label="One fewer">−</button><output>${l.qty}</output><button data-l="${i}" data-d="1" aria-label="One more">+</button></span></div><strong>${inr(unit(l) * l.qty)}</strong></li>`).join('')}</ul>
     <form id="cpn"><label for="code">Offer code<input id="code" placeholder="Try ${S.coupon.code}" value="${coupon ? S.coupon.code : ''}" autocomplete="off"></label><button class="btn">Apply</button></form><p id="cpnMsg" role="status">${coupon ? S.coupon.pct + '% off applied' : ''}</p>
     ${sums()}<button class="btn big" data-step="pay">Checkout</button></div>`;
 }
@@ -127,6 +127,6 @@ cd.addEventListener('submit', e => {
 });
 $('#cartBtn').addEventListener('click', () => { step = 'cart'; drawCart(); cd.showModal(); });
 
-window.Shop = { add, inr, esc, byId, openProduct, S };
+window.Shop = { add, inr, esc, byId };
 grid(); badge();
 }
