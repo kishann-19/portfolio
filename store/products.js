@@ -11,7 +11,7 @@ const MATS = [['PLA', 1.24, 8], ['PETG', 1.27, 10], ['Resin', 1.15, 18]];
 const grams = d => d.vol * d.scale ** 3 * MATS[d.mat][1] * (.25 + .75 * d.infill / 100);
 const JPG = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 
-window.STORE = { key: 'print-kadai', prefix: 'PK', freeOver: 799, ship: 60, coupon: { code: 'WALL10', pct: 10 }, products: [
+window.STORE = { key: 'rovu', prefix: 'RV', freeOver: 799, ship: 60, coupon: { code: 'WALL10', pct: 10 }, products: [
   wallArt('marina', 'marina', 'Marina poster', 'A beach sunrise in five flat colours.', 'Best seller'),
   { id: 'pegs', name: 'String and peg kit', cat: 'Polaroid extras', price: 149, blurb: 'Hang a row of polaroids without nails.', details: 'Three metres of jute string, twenty small wooden pegs and four removable wall hooks.', facts: ['3 m string', '20 pegs', '4 removable hooks'], art: pegs },
   print('vase', 'Twist vase', 549, vaseBody, 'A spiral vase for dried stems.', 'Printed in one continuous spiral. For dried or paper flowers, or use a glass insert for water.', ['16 cm tall', 'PLA, a plant-based plastic', 'Keep out of hot cars'], 'New'),
